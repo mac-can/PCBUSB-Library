@@ -1,6 +1,6 @@
 //
 //  macOS Library for PCAN-USB Interfaces
-//  Example: receive CAN messages (Blockng read)
+//  Example: receive CAN messages (blocking read)
 //
 //  To compile type `clang++ pcbusb_recv.cpp -l PCBUSB -o pcbusb_recv'
 //  libPCBUSB.dylib is expected to be in the library search path.
@@ -22,8 +22,8 @@
 static volatile int running = 1;
 static void sigterm(int signo)
 {
-    //printf("got signal %d\n", signo);
     running = 0;
+    (void)signo;
 }
 
 int main(int argc, char *argv[])
@@ -47,10 +47,6 @@ int main(int argc, char *argv[])
     status = CAN_GetValue(PCAN_CHANNEL, PCAN_RECEIVE_EVENT, &fdes, sizeof(int));
     if (status != PCAN_ERROR_OK) goto leave;
 
-    // see `man select' for details on I/O descriptor sets
-    FD_ZERO(&rdfs);
-    FD_SET(fdes, &rdfs);
-
     while (running) {
         status = CAN_Read(PCAN_CHANNEL, &message, NULL);
         if (status == PCAN_ERROR_OK) {
@@ -62,6 +58,9 @@ int main(int argc, char *argv[])
                     (int) message.DATA[5], (int) message.DATA[6],
                     (int) message.DATA[7]);
         } else if (status == PCAN_ERROR_QRCVEMPTY) {
+            // see `man select' for details on I/O descriptor sets
+            FD_ZERO(&rdfs);
+            FD_SET(fdes, &rdfs);
             // block until at least one CAN message has been received
             if (select(fdes+1, &rdfs, NULL, NULL, NULL) < 0)
                 perror("Error");
