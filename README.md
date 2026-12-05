@@ -1,6 +1,6 @@
 ### macOS&reg; Library for PCAN-USB Interfaces
 
-*Copyright &copy;  2013-2024 by UV Software, Berlin.*\
+*Copyright &copy;  2013-2026 by UV Software, Berlin.*\
 *All rights reserved.*
 
 # Running CAN and CAN FD on a Mac&reg;
@@ -19,35 +19,26 @@ See the [MacCAN](https://www.mac-can.com/) website for details.
 
 ### Target Platform
 
-- macOS 12.0 and later (Intel and Apple silicon)
-- OS X 10.13 and later (Intel architecture only)
+- macOS 15.0 and later (Intel and Apple silicon)
 
 ### Development Environment
 
-#### macOS Sonoma
+#### macOS Golden Gate
 
-- macOS Sonoma (14.5) on a Mac mini (M1, 2020)
-- Apple clang version 15.0.0 (clang-1500.3.9.4)
-- Xcode Version 15.4 (15F31d)
+- macOS Golden Gate (27.2.1) on a Mac mini (M4 Pro, 2024)
+- Apple clang version 21.0.0 (clang-2100.4.1.1)
+- Xcode Version 27.2
 
-#### macOS Monterey
+#### macOS Sequoia
 
-- macOS Monterey (12.7.5) on a MacBook Pro (2019)
-- Apple clang version 13.0.0 (clang-1300.0.29.30)
-- Xcode Version 13.2.1 (13C100)
-
-#### macOS High Sierra
-
-- macOS High Sierra (10.13.6) on a MacBook Pro (late 2011)
-- Apple LLVM version 10.0.0 (clang-1000.11.45.5)
-- Xcode Version 10.1 (10B61)
+- macOS Sequoia (15.8.3) on a MacBook Pro (2019)
+- Apple clang version 17.0.0 (clang-1700.6.4.2)
+- Xcode Version 26.3 (17C529)
 
 ### Supported Devices
 
 Only the following devices from PEAK-System Technik are supported:
 - PCAN-USB (product code: IPEH-002021, IPEH-002022)
-
-Since version 0.8 (Build 689 of September 20, 2017):
 - PCAN-USB FD (product code: IPEH-004022)
 
 ### Known Bugs and Caveats
