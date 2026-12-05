@@ -4,9 +4,9 @@
  *
  *  purpose   :  PCAN Application Programming Interface
  *
- *  copyright :  (C) 2012-2024 by UV Software, Berlin
+ *  copyright :  (C) 2012-2026 by UV Software, Berlin
  *
- *  compiler  :  Apple clang version 15.0.0 (clang-1500.3.9.4)
+ *  compiler  :  Apple LLVM / Clang
  *
  *  export    :  TPCANStatus CAN_Initialize(TPCANHandle Channel, TPCANBaudrate Btr0Btr1, TPCANType HwType, DWORD IOPort, WORD Interrupt);
  *               TPCANStatus CAN_Uninitialize(TPCANHandle Channel);
@@ -38,12 +38,12 @@
  *  implementation of the PEAK PCANBasic DLL on macOS (x86_64 and arm64).
  *
  *  Supported CAN Interfaces:
- *  - PCAN-USB (item no. IPEH-002021/002022)
- *  - PCAN-USB FD (item no. IPEH-004022)
+ *  - PCAN-USB - single channel, CAN CC (Peak´s item no.: IPEH-002021, IPEH-0020222)
+ *  - PCAN-USB FD - single channel, CAN CC and CAN FD (Peak´s item no.: IPEH-004022)
  *  Up to 8 channel handles are supported.
  *
  *  Version of PCAN API:
- *  - Based on PEAK's version of 2024-01-26
+ *  - Based on PEAK's version of 2024-09-24 for API version 4.10.1
  */
 
 #ifndef PCAN_API_H_INCLUDED
@@ -171,10 +171,10 @@
 #define PCAN_CHANNEL_IDENTIFYING 0x15U  //!< Physical identification of a USB based PCAN-Channel by blinking its associated LED
 #define PCAN_CHANNEL_FEATURES    0x16U  //!< Capabilities of a PCAN device (FEATURE_***)
 #define PCAN_BITRATE_ADAPTING    0x17U  //!< Using of an existing bit rate (PCAN-View connected to a channel)
-#define PCAN_BITRATE_INFO        0x18U  //!< Configured bit rate as Btr0Btr1 value
+#define PCAN_BITRATE_INFO_BTR    0x18U  //!< Configured bit rate as Baud Rate Timing Register value
 #define PCAN_BITRATE_INFO_FD     0x19U  //!< Configured bit rate as TPCANBitrateFD string
 #define PCAN_BUSSPEED_NOMINAL    0x1AU  //!< Configured nominal CAN Bus speed as Bits per seconds
-#define PCAN_BUSSPEED_DATA       0x1BU  //!< Configured CAN data speed as Bits per seconds
+#define PCAN_BUSSPEED_FD         0x1BU  //!< Configured CAN data speed as Bits per seconds
 #define PCAN_IP_ADDRESS          0x1CU  //!< Remote address of a LAN channel as string in IPv4 format
 #define PCAN_LAN_SERVICE_STATUS  0x1DU  //!< Status of the Virtual PCAN-Gateway Service
 #define PCAN_ALLOW_STATUS_FRAMES 0x1EU  //!< Status messages reception status within a PCAN-Channel
@@ -195,6 +195,7 @@
 #define PCAN_DEVICE_PART_NUMBER       0x2DU //!< Get the part number associated to a device
 #define PCAN_HARD_RESET_STATUS        0x2EU //!< Activation status of hard reset processing via CAN_Reset calls
 #define PCAN_LAN_CHANNEL_DIRECTION    0x2FU //!< Communication direction of a PCAN-Channel representing a PCAN-LAN interface
+#define PCAN_DEVICE_GUID              0x30U //!< Get the global unique device identifier (GUID) associated to a device
 #define PCAN_EXT_BTR0BTR1        0x80U  //!< UVS: bit-timing register
 #define PCAN_EXT_TX_COUNTER      0x81U  //!< UVS: number of transmitted frames
 #define PCAN_EXT_RX_COUNTER      0x82U  //!< UVS: number of received frames
@@ -207,7 +208,9 @@
 
 /* DEPRECATED parameters
  */
-#define PCAN_DEVICE_NUMBER       PCAN_DEVICE_ID  //!< Deprecated parameter. Use PCAN_DEVICE_ID instead
+#define PCAN_DEVICE_NUMBER       PCAN_DEVICE_ID  // Deprecated parameter. Use PCAN_DEVICE_ID instead
+#define PCAN_BUSSPEED_DATA       PCAN_BUSSPEED_FD  // Deprecated parameter. Use PCAN_BUSSPEED_FD instead 
+#define PCAN_BITRATE_INFO        PCAN_BITRATE_INFO_BTR  // Deprecated parameter. Use PCAN_BITRATE_INFO_BTR instead 
 
 /* PCAN parameter values
  */
@@ -270,6 +273,7 @@
 #define LOOKUP_DEVICE_ID          __T("deviceid")         //!< Lookup channel by device id
 #define LOOKUP_CONTROLLER_NUMBER  __T("controllernumber") //!< Lookup channel by CAN controller 0-based index
 #define LOOKUP_IP_ADDRESS         __T("ipaddress")        //!< Lookup channel by IP address (LAN channels only)
+#define LOOKUP_DEVICE_GUID        __T("deviceguid")       //!< Lookup channel by device unique identifier (USB channels only)
 
 /* Frame Type / Initialization Mode
  */
