@@ -13,7 +13,7 @@ The PCAN-USB FD device can be operated in CAN 2.0 and CAN FD mode.
 
 ## PCBUSB library
 
-The dynamic library libPCBUSB is running under macOS 10.13 and later (Intel architecture and Apple silicon).
+The dynamic library libPCBUSB is running under macOS 15 and later (Intel architecture and Apple silicon).
 The API is almost compatible to PEAK´s PCANBasic DLL on Windows.
 See the [MacCAN](https://www.mac-can.com/) website for details.
 
